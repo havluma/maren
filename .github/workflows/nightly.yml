@@ -1,0 +1,36 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+# The slow, full checks (#235), off the path of a change: every test on
+# Linux and Windows and the race detector.
+# They block nothing; a red night is fixed forward.
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+        env:
+          MAREN_E2E: "1" # the end-to-end tests (they build and start maren)
+
+  race:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go test -race ./...
+        env:
+          MAREN_E2E: "1" # the end-to-end tests (they build and start maren)

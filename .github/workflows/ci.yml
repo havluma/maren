@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The fast check (#235): one Linux job, about 2 minutes. go build and go vet
+# over everything, go test -short only for the packages the PR changed (all
+# of them on main, or when go.mod, go.sum or the test helpers changed).
+# Windows and the race detector run nightly (nightly.yml) and block nothing.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # to see what the PR changed
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go build ./...
+      - run: go vet ./...
+      - name: go test -short (the changed packages)
+        shell: bash
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -e
+          if [ -z "$BASE" ]; then go test -short ./...; exit 0; fi
+          files=$(git diff --name-only "origin/$BASE...HEAD")
+          if echo "$files" | grep -qE '^(go\.mod|go\.sum|internal/testmain/)'; then go test -short ./...; exit 0; fi
+          pkgs=$(echo "$files" | { grep -E '\.go$' || true; } | xargs -r -n1 dirname | sort -u | while read -r d; do
+            if ls "$d"/*.go >/dev/null 2>&1; then echo "./$d"; fi
+          done)
+          if [ -z "$pkgs" ]; then echo "no Go package changed"; exit 0; fi
+          echo "testing: $pkgs"
+          go test -short $pkgs

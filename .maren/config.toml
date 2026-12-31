@@ -1,0 +1,4 @@
+# Shared settings for this repo (committed).
+
+# The harbor decides and lands this repo's islands: they never wait under NEEDS YOU.
+owner = "harbor"
