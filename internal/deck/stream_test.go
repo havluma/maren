@@ -34,6 +34,48 @@ func TestPersonQuestionShownInPlace(t *testing.T) {
 	}
 }
 
+// The captain's words by a channel (vessel append --via phone) are drawn as those of his console: the
+// same frame, his head, no "via"; the answer that says re: their id stands below them, also while this
+// console waits for an answer of its own, and does not end that wait.
+func TestPersonViaPhoneShownAsHis(t *testing.T) {
+	at := time.Now()
+	frame := func(about string, waits ...*turn) string {
+		m := New(Config{Person: "Ada"})
+		m.attach(&bytes.Buffer{}, 100)
+		m.now = func() time.Time { return at }
+		m.turns = waits
+		var news []News
+		for _, l := range [][2]string{
+			{"7", "[tell from captain → harbor" + about + "] \"THE QUESTION\""},
+			{"8", "[words from harbor · turn · re: 7] \"THE DRAFT\\n\""},
+			{"9", "[tell from harbor → captain · re: 7] \"THE ANSWER\""},
+		} {
+			v, ok := msg.ParseVoice(at.Format(time.RFC3339) + " " + l[1])
+			if !ok {
+				t.Fatalf("not a voice line: %s", l[1])
+			}
+			news = append(news, News{Voice: &Voice{Vessel: "harbor", Name: "harbor·laptop", ID: l[0], Line: v}})
+		}
+		m.onNews(news)
+		if len(m.turns) != len(waits) || !m.answered["7"] {
+			t.Errorf("about %q: waits %d, answered %v; want %d waits, 7 answered", about, len(m.turns), m.answered, len(waits))
+		}
+		return m.restream()
+	}
+	console := frame("")
+	all := strip(console)
+	h, q, d, a := strings.Index(all, "ada  "), strings.Index(all, "THE QUESTION"), strings.Index(all, "THE DRAFT"), strings.Index(all, "THE ANSWER")
+	if !(0 <= h && h < q && q < d && d < a) {
+		t.Errorf("want the captain's words (headed ada), draft, answer in this order:\n%s", all)
+	}
+	if phone := frame(" · via phone"); phone != console {
+		t.Errorf("by phone:\n%s\nat the console:\n%s", strip(phone), all)
+	}
+	if phone := frame(" · via phone", &turn{id: "5", at: at}); phone != console {
+		t.Errorf("by phone, while another answer is waited for:\n%s\nwant:\n%s", strip(phone), all)
+	}
+}
+
 // Nothing is hidden: a turn's words after its answer show as they come.
 func TestWordsAfterAnswerShown(t *testing.T) {
 	m := New(Config{})

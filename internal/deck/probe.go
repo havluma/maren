@@ -116,6 +116,10 @@ func (m *Model) onNews(ns []News) {
 		case harbor && m.harborLine(*n.Voice): // shown already
 		case harbor && caller.IsPerson(n.Voice.Line.From): // said before, or at another console
 			m.remember(n.Voice.Line.Text)
+			if m.busy() && strings.HasPrefix(n.Voice.Line.About, "via ") { // by a channel (vessel append --via): no echo of words typed here, so never held: its answer comes below it
+				m.printVoices([]Voice{*n.Voice})
+				continue
+			}
 			vs = append(vs, *n.Voice)
 		case n.Voice != nil:
 			vs = append(vs, *n.Voice)
