@@ -37,7 +37,7 @@ type Template struct {
 	Worktree    *bool  `toml:"worktree"`
 	Prompt      string `toml:"prompt"`
 	// Model is the default agent model for new sessions of this template,
-	// e.g. "sonnet" (the newest Sonnet), "claude-sonnet-5-5" or "opus:high".
+	// e.g. "sonnet" (the newest Sonnet), "claude-sonnet-5-6" or "opus:high".
 	Model string            `toml:"model"`
 	Setup []string          `toml:"setup"`
 	Env   map[string]string `toml:"env"`
