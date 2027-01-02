@@ -22,7 +22,7 @@ vessel.lookout.url https://...); its token is the key <name>-token (maren seal s
 lookout-token); then 'maren say lookout "..."' posts to it and prints its reply.
 
 A vessel's model is its own vessel.toml's ([needs] model: an id such as
-claude-opus-5-5, an alias opus, sonnet or haiku for the newest of the family,
+claude-opus-5-6, an alias opus, sonnet or haiku for the newest of the family,
 or provider/model with [provider]); none or "default": the oar's default
 (the newest Sonnet). maren keeps no roles, harbor_model, agent_driver or
 providers any more.`,

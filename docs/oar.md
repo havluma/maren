@@ -284,7 +284,7 @@ One JSON object per line, one line per event, short plain keys, in
 `<agent dir>/<id>.oar.jsonl` (a deckhand: `~/.maren/chores/<name>/agent/chore-<name>.oar.jsonl`):
 
 ```
-{"at":"…","ev":"start","model":"claude-sonnet-5-5","dir":"/home/me/api"}
+{"at":"…","ev":"start","model":"claude-sonnet-5-6","dir":"/home/me/api"}
 {"at":"…","ev":"user","text":"Your chore, handed to you by the harbor …"}
 {"at":"…","ev":"assistant","text":"I merge 131 first.","thoughts":[{"text":"…","sig":"…"}],"calls":[{"id":"t1","tool":"bash","args":{"command":"gh pr merge 131"}}],"stop":"tool_use"}
 {"at":"…","ev":"usage","in":5120,"out":64,"cache_read":4800,"cost":0.0031}
