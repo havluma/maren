@@ -3,10 +3,10 @@ github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/havluma/carrier v0.0.0-20261230171220-84fda8946ad3 h1:vXqX4SrLTI4fPz8ofTuImw9z4lQJLhqHJJZXgtUvt8U=
 github.com/havluma/carrier v0.0.0-20261230171220-84fda8946ad3/go.mod h1:TJEudVLfty29dW17+8sft8NdmJTopkKWqu4dOK0HNz4=
-github.com/havluma/oar v0.2.2 h1:Re646XFuuI2LhU70MkOCKWsdRasgFQ1/upmxY4pJA0w=
-github.com/havluma/oar v0.2.2/go.mod h1:vbDJC7+TZ+O2rxg3CFlojXDILrwI5DbU/Muzy2iRql0=
-github.com/havluma/vessel v0.0.0-20270102130228-21e4947557c2 h1:kMGvD2zAKoMGU8KXcSHZibwc1nU4hhhJUEX5xs0GXes=
-github.com/havluma/vessel v0.0.0-20270102130228-21e4947557c2/go.mod h1:2fS4+BZseGWrY/pVaeIV3Go3SJxcL36XOXiB+ThmUuU=
+github.com/havluma/oar v0.2.3 h1:rh6sJHq59yY6wB+ErABrEqCCTIcWvtA9yJJu728bYao=
+github.com/havluma/oar v0.2.3/go.mod h1:vbDJC7+TZ+O2rxg3CFlojXDILrwI5DbU/Muzy2iRql0=
+github.com/havluma/vessel v0.0.0-20270102135358-1aadc03ae62d h1:lBdfH2p/WrWMauXMrSY/P+arLfmxpaH6iEaJgHDRXVA=
+github.com/havluma/vessel v0.0.0-20270102135358-1aadc03ae62d/go.mod h1:PXmrDvQgHdsalHptj3npnIm04cU/MOdNyV64/HWtK4E=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
